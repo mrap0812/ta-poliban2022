@@ -17,6 +17,12 @@ jobs:
         run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
       - name: Uji unit K-Means
         run: php tests/kmeans_test.php
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Demo JS identik dengan PHP
+        run: |
+          node --check demo/app.js
+          node tests/kmeans_parity_test.mjs
       - name: Skema & data contoh bisa dimuat
         run: |
           mysql -h127.0.0.1 -uspk -pspk ta_kmeans < database/schema.sql
