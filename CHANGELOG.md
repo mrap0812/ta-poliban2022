@@ -1,5 +1,13 @@
 # Catatan Perubahan
 
+## 2.1.0 — Demo GitHub Pages (2026)
+
+- Ditambahkan demo statis (`index.html` + `demo/`) supaya aplikasi bisa dicoba langsung di https://mrap0812.github.io/ta-poliban2022/. Sebelumnya Pages hanya menampilkan README, karena Pages tidak bisa menjalankan PHP.
+- K-Means di-port ke JavaScript. Hasilnya diuji identik dengan versi PHP lewat `tests/kmeans_parity_test.mjs`, yang juga dijalankan di CI.
+- Demo menyimpan data di `localStorage` pengunjung dan menyediakan tombol untuk memulihkan data contoh.
+- `.htaccess` mendahulukan `index.php`, sehingga aplikasi lengkap di Apache/XAMPP tidak tertutup oleh `index.html`.
+- `.nojekyll` ditambahkan agar Pages menyajikan file apa adanya.
+
 ## 2.0.0 — Perbaikan pasca-kuliah (2026)
 
 Repositori 2022 hanya berisi kerangka halaman (layout, login, dashboard) dan dump basis data. Modul kuesioner, kalkulasi, CRUD, konfigurasi, dan aset yang dirujuk `index.php` tidak ikut ter-commit, sehingga aplikasinya tidak bisa dijalankan dari repo. Versi ini membangun ulang seluruh modul dengan metode yang sama, lalu memperbaiki kekurangan berikut.

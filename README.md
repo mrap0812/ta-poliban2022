@@ -5,6 +5,9 @@
 Tugas Akhir D3 Teknik Informatika, Politeknik Negeri Banjarmasin (POLIBAN), 2022.
 Disusun oleh **Aldy Firdaus** dan **M. Ramadhan Adi Putra**.
 
+**▶ Coba demo langsung: https://mrap0812.github.io/ta-poliban2022/**
+Demo ini menjalankan K-Means di browser dengan data contoh. Penjelasan bedanya dengan aplikasi lengkap ada di bagian [Demo vs aplikasi lengkap](#demo-vs-aplikasi-lengkap).
+
 Repositori ini menyimpan kenangan proyek tersebut. Kode aslinya tidak lengkap, jadi pada 2026 aplikasinya dibangun ulang dan diperbaiki tanpa mengubah tujuan dan metodenya. Rinciannya ada di [CHANGELOG.md](CHANGELOG.md).
 
 ---
@@ -56,6 +59,19 @@ Asumsi yang perlu dijaga: **semua kriteria harus searah** (skor tinggi = lebih r
 - Laporan dengan filter kecamatan dan cluster, ekspor **CSV** (terbuka di Excel), serta **cetak / simpan PDF** dari browser.
 - Manajemen pengguna dan ganti password.
 
+## Demo vs aplikasi lengkap
+
+GitHub Pages hanya bisa menyajikan file statis. Pages tidak bisa menjalankan PHP dan tidak punya database. Karena itu repo ini berisi dua versi:
+
+| | Demo (`index.html`, GitHub Pages) | Aplikasi lengkap (`index.php`) |
+|---|---|---|
+| Tempat jalan | Browser pengunjung | Server PHP + MariaDB/MySQL |
+| Login & peran | Tidak ada | Admin & surveyor |
+| Penyimpanan | `localStorage` browser masing-masing | Basis data bersama |
+| Algoritma K-Means | Port JavaScript (`demo/kmeans.js`) | `includes/kmeans.php` |
+
+Hasil perhitungan kedua versi **identik**. Hal ini diuji otomatis oleh `tests/kmeans_parity_test.mjs` dengan data TA 2022 dan 20 kasus acak. Di Apache/XAMPP, `.htaccess` mendahulukan `index.php`, jadi keberadaan `index.html` tidak mengganggu aplikasi lengkap.
+
 ## Menjalankan
 
 Kebutuhan: PHP 8.1+ dengan ekstensi `pdo_mysql`, serta MariaDB 10.4+ atau MySQL 8.0+.
@@ -87,7 +103,8 @@ docker compose up -d
 ## Pengujian
 
 ```bash
-php tests/kmeans_test.php
+php tests/kmeans_test.php           # uji unit & regresi K-Means (PHP)
+node tests/kmeans_parity_test.mjs   # demo JavaScript harus identik dengan PHP
 ```
 
 Uji unit ini mencakup:
@@ -116,6 +133,7 @@ modules/               satu file per menu
 database/              schema.sql, seed.sql
 tests/                 uji unit + fixture data TA 2022
 public/                CSS & JS
+index.html, demo/      demo statis untuk GitHub Pages
 ```
 
 ## Lisensi

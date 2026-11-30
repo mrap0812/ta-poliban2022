@@ -3,3 +3,6 @@
 tests
 docker
 *.md
+index.html
+demo
+.nojekyll
